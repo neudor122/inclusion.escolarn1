@@ -1,0 +1,432 @@
+/* =========================================================
+   INCLUSÃO ESCOLAR
+   RESPONSIVE.CSS
+   ========================================================= */
+
+
+/* =========================================================
+   TABLETS E TELAS MÉDIAS
+   Até 1100px
+   ========================================================= */
+
+@media (max-width: 1100px) {
+     :root {
+        --sidebar-width: 220px;
+    }
+    .main-content {
+        padding: 24px 22px 40px;
+    }
+    .cards-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .acesso-rapido {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .aniversariantes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   TABLETS
+   Até 850px
+   ========================================================= */
+
+@media (max-width: 850px) {
+     :root {
+        --sidebar-width: 72px;
+    }
+    /* SIDEBAR */
+    .sidebar {
+        width: var(--sidebar-width);
+    }
+    .logo {
+        height: 70px;
+        padding: 0;
+        justify-content: center;
+    }
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .logo>div {
+        display: none;
+    }
+    /* MENU */
+    .menu {
+        padding: 14px 8px;
+    }
+    .menu a {
+        min-height: 46px;
+        padding: 0;
+        justify-content: center;
+    }
+    .menu a span:first-child {
+        width: auto;
+        font-size: 19px;
+    }
+    .menu a span:last-child {
+        display: none;
+    }
+    /* CONTEÚDO */
+    .main-content {
+        width: calc(100% - var(--sidebar-width));
+        margin-left: var(--sidebar-width);
+        padding: 22px 18px 35px;
+    }
+    /* TOPO */
+    .topbar {
+        align-items: flex-start;
+    }
+    .topbar h1 {
+        font-size: 22px;
+    }
+    /* CARDS */
+    .cards-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* FORMULÁRIOS */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-group.full {
+        grid-column: auto;
+    }
+    /* DADOS */
+    .dados-grid {
+        grid-template-columns: 1fr;
+    }
+    /* ADMIN */
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+    /* RELATÓRIO */
+    .relatorio-resumo {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   CELULARES GRANDES
+   Até 650px
+   ========================================================= */
+
+@media (max-width: 650px) {
+    .main-content {
+        padding: 18px 14px 30px;
+    }
+    /* TOPBAR */
+    .topbar {
+        margin-bottom: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+    .topbar h1 {
+        font-size: 21px;
+    }
+    .topbar p {
+        font-size: 12px;
+    }
+    .topbar-actions {
+        justify-content: space-between;
+    }
+    /* CARDS */
+    .cards-resumo {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .resumo-card {
+        min-height: 90px;
+    }
+    /* CARD */
+    .card {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+    /* CABEÇALHO DE SEÇÃO */
+    .section-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+    .section-actions {
+        width: 100%;
+    }
+    .section-actions .btn {
+        width: 100%;
+    }
+    /* BOTÕES */
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+    .form-actions .btn {
+        width: 100%;
+    }
+    /* TABELAS */
+    .table-container {
+        margin-right: -1px;
+        margin-left: -1px;
+    }
+    table {
+        min-width: 650px;
+    }
+    /* ACESSO RÁPIDO */
+    .acesso-rapido {
+        grid-template-columns: 1fr;
+    }
+    /* ANIVERSARIANTES */
+    .aniversariantes {
+        grid-template-columns: 1fr;
+    }
+    /* PERFIL DO ALUNO */
+    .aluno-header {
+        padding: 16px;
+        flex-direction: column;
+        text-align: center;
+    }
+    .aluno-header-info h2 {
+        font-size: 18px;
+    }
+    /* MODAL */
+    .modal {
+        padding: 10px;
+    }
+    .modal-content {
+        max-height: calc(100vh - 20px);
+        border-radius: 10px;
+    }
+    .modal-header {
+        padding: 16px;
+    }
+    .modal form {
+        padding: 16px;
+    }
+    /* INPUT COM BOTÃO */
+    .input-com-action {
+        flex-direction: column;
+    }
+    .input-com-action .btn {
+        width: 100%;
+    }
+    /* FILTROS */
+    .filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filtros .form-group {
+        width: 100%;
+    }
+    /* TOAST */
+    .toast-container {
+        right: 10px;
+        bottom: 10px;
+        width: calc(100vw - 20px);
+    }
+}
+
+
+/* =========================================================
+   CELULARES PEQUENOS
+   Até 480px
+   ========================================================= */
+
+@media (max-width: 480px) {
+     :root {
+        --sidebar-width: 58px;
+    }
+    /* SIDEBAR */
+    .sidebar {
+        width: var(--sidebar-width);
+    }
+    .logo {
+        height: 62px;
+    }
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+    .menu {
+        padding: 10px 5px;
+    }
+    .menu a {
+        min-height: 43px;
+    }
+    .menu a span:first-child {
+        font-size: 17px;
+    }
+    /* CONTEÚDO */
+    .main-content {
+        width: calc(100% - var(--sidebar-width));
+        margin-left: var(--sidebar-width);
+        padding: 15px 10px 25px;
+    }
+    /* TÍTULOS */
+    .topbar h1 {
+        font-size: 19px;
+    }
+    .section-header h2 {
+        font-size: 16px;
+    }
+    /* CARDS */
+    .resumo-card {
+        padding: 14px;
+    }
+    .resumo-icone {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+    .resumo-card strong {
+        font-size: 22px;
+    }
+    /* FORMULÁRIOS */
+    input,
+    select,
+    textarea {
+        font-size: 13px;
+    }
+    input,
+    select {
+        min-height: 40px;
+    }
+    /* FOTO */
+    .foto-preview {
+        width: 100px;
+        height: 100px;
+    }
+    /* FICHA */
+    .aluno-header-foto {
+        width: 75px;
+        height: 75px;
+    }
+    .aluno-header-info h2 {
+        font-size: 17px;
+    }
+    /* RELATÓRIO */
+    .relatorio-indicador {
+        padding: 13px;
+    }
+    /* MODAIS */
+    .modal-header h2 {
+        font-size: 16px;
+    }
+    .modal-header p {
+        font-size: 11px;
+    }
+    /* CONFIRMAÇÃO */
+    .confirmacao-overlay {
+        padding: 10px;
+    }
+    .confirmacao-box {
+        padding: 18px;
+    }
+    .confirmacao-acoes {
+        flex-direction: column-reverse;
+    }
+    .confirmacao-acoes .btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   TELAS MUITO PEQUENAS
+   Até 360px
+   ========================================================= */
+
+@media (max-width: 360px) {
+     :root {
+        --sidebar-width: 52px;
+    }
+    .main-content {
+        padding: 12px 8px 20px;
+    }
+    .card {
+        padding: 13px;
+    }
+    .resumo-card {
+        gap: 10px;
+    }
+    .resumo-icone {
+        width: 38px;
+        height: 38px;
+    }
+    .resumo-card span {
+        font-size: 11px;
+    }
+    .resumo-card strong {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================================
+   MODO PAISAGEM EM CELULAR
+   ========================================================= */
+
+@media (max-width: 850px) and (orientation: landscape) {
+    .sidebar {
+        overflow-y: auto;
+    }
+    .menu {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+    .menu a {
+        min-height: 38px;
+    }
+    .modal-content {
+        max-height: calc(100vh - 20px);
+    }
+}
+
+
+/* =========================================================
+   IMPRESSÃO
+   ========================================================= */
+
+@media print {
+    .sidebar {
+        display: none !important;
+    }
+    .main-content {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .topbar {
+        margin-bottom: 15px;
+    }
+    .cards-resumo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .card {
+        margin-bottom: 15px;
+        border: none;
+        box-shadow: none;
+    }
+    .table-container {
+        overflow: visible;
+    }
+}
+
+
+/* =========================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
