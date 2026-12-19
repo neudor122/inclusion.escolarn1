@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -7,8 +8,9 @@
 
     <title>Início | Inclusão Escolar</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
 </head>
 
 <body>
@@ -63,7 +65,7 @@
     ========================== -->
     <main class="conteudo">
 
-        <!-- Cabeçalho -->
+        <!-- CABEÇALHO -->
         <header class="topbar">
 
             <div>
@@ -132,12 +134,12 @@
         <section class="card">
 
             <div style="
-                    display:flex;
-                    justify-content:space-between;
-                    align-items:center;
-                    gap:15px;
-                    flex-wrap:wrap;
-                ">
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:15px;
+                flex-wrap:wrap;
+            ">
 
                 <div>
                     <h2>📌 Avisos</h2>
@@ -147,14 +149,23 @@
                     </p>
                 </div>
 
-                <button type="button" class="btn btn-primary" onclick="editarAviso()" title="Editar aviso">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="editarAviso()"
+                    title="Editar aviso"
+                >
                     ✏️ Editar
                 </button>
 
             </div>
 
 
-            <div id="quadroAvisos" class="aviso-box" style="margin-top:20px;">
+            <div
+                id="quadroAvisos"
+                class="aviso-box"
+                style="margin-top:20px;"
+            >
                 Nenhum aviso cadastrado.
             </div>
 
@@ -172,7 +183,11 @@
                 Alunos que fazem aniversário neste mês.
             </p>
 
-            <div id="aniversariantes" class="aniversariantes-container" style="margin-top:20px;">
+            <div
+                id="aniversariantes"
+                class="aniversariantes-container"
+                style="margin-top:20px;"
+            >
 
                 <p class="vazio">
                     Nenhum aniversariante neste mês.
@@ -194,12 +209,15 @@
                 Acesse rapidamente as principais áreas do sistema.
             </p>
 
-            <div class="acoes-sistema" style="
+            <div
+                class="acoes-sistema"
+                style="
                     display:flex;
                     flex-wrap:wrap;
                     gap:12px;
                     margin-top:20px;
-                ">
+                "
+            >
 
                 <a href="turmas.html" class="btn btn-primary">
                     📚 Gerenciar turmas
@@ -229,24 +247,25 @@
          
          A ordem é importante:
          1. Storage
-         2. Utils
-         3. UI
-         4. Acesso
-         5. Avisos
-         6. Aniversariantes
-         7. Aplicação
+         2. API Sync
+         3. Utils
+         4. UI
+         5. Acesso
+         6. Avisos
+         7. Aniversariantes
+         8. Aplicação
     ========================== -->
 
-    <script src="js/storage.js"></script>
-    <script src="js/api-sync.js"></script>
-    <script src="js/api-sync.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/acesso.js"></script>
-    <script src="js/avisos.js"></script>
-    <script src="js/aniversariantes.js"></script>
-    <script src="js/app.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/api-sync.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/ui.js"></script>
+    <script src="./js/acesso.js"></script>
+    <script src="./js/avisos.js"></script>
+    <script src="./js/aniversariantes.js"></script>
+    <script src="./js/app.js"></script>
 
 </body>
 
 </html>
+```
