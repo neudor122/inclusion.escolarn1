@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador | Inclusão Escolar</title>
+
+    <meta name="theme-color" content="#0891b2">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 24px;
+        }
+        
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .topbar h1 {
+            margin: 0;
+        }
+        
+        .topbar p {
+            margin: 6px 0 0;
+            color: #64748b;
+        }
+        
+        .topbar-actions,
+        .section-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .cards-resumo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .resumo-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+        
+        .resumo-icone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #cffafe;
+            font-size: 24px;
+        }
+        
+        .resumo-card span {
+            display: block;
+            margin-bottom: 6px;
+            color: #64748b;
+            font-size: 13px;
+        }
+        
+        .resumo-card strong {
+            font-size: 25px;
+            color: #0e7490;
+        }
+        
+        .card {
+            min-width: 0;
+            margin-bottom: 24px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .section-header h2 {
+            margin: 0 0 7px;
+            font-size: 19px;
+        }
+        
+        .section-header p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+        
+        .table-container table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+        }
+        
+        .table-container th,
+        .table-container td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        
+        .table-container th {
+            background: #f8fafc;
+            color: #334155;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        
+        .table-container td {
+            font-size: 14px;
+        }
+        
+        .table-container tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .empty-state {
+            padding: 28px !important;
+            text-align: center !important;
+            color: #64748b;
+        }
+        
+        .aviso-admin {
+            padding: 18px;
+            background: #ecfeff;
+            border: 1px solid #a5f3fc;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+        
+        .aviso-admin strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #155e75;
+        }
+        
+        .aviso-admin p {
+            margin: 0;
+            color: #334155;
+            white-space: pre-wrap;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 16px;
+            min-width: 0;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #334155;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            max-width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #fff;
+            color: #0f172a;
+            font: inherit;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+        }
+        
+        .input-com-action {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+        
+        .input-com-action input {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: #0891b2;
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            background: #0e7490;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+        
+        .modal[aria-hidden="true"]:not(.open):not(.active) {
+            display: none;
+        }
+        
+        .modal[aria-hidden="false"] {
+            display: flex;
+        }
+        
+        .modal-content {
+            width: min(100% - 32px, 560px);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            margin: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            margin: 0 0 7px;
+        }
+        
+        .modal-header p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .modal-close {
+            flex-shrink: 0;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        
+        .sidebar .menu a {
+            text-decoration: none;
+        }
+        
+        .sidebar .menu a.active {
+            background: #cffafe;
+            color: #0e7490;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 16px;
+            }
+            .topbar {
+                align-items: flex-start;
+            }
+            .cards-resumo {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .section-header {
+                align-items: flex-start;
+            }
+            .section-header>.btn,
+            .section-header .section-actions {
+                width: 100%;
+            }
+            .section-header>.btn {
+                justify-content: center;
+            }
+            .section-actions .btn {
+                flex: 1;
+            }
+        }
+        
+        @media (max-width: 420px) {
+            .cards-resumo {
+                grid-template-columns: 1fr;
+            }
+            .topbar-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+            .form-actions .btn {
+                width: 100%;
+            }
+            .input-com-action {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">📘</span>
+                <div>
+                    <strong>Inclusão</strong>
+                    <span>Escolar</span>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <a href="index.html"><span>🏠</span><span>Início</span></a>
+                <a href="turmas.html"><span>🏫</span><span>Turmas</span></a>
+                <a href="alunos.html"><span>👨‍🎓</span><span>Alunos</span></a>
+                <a href="atendimento.html"><span>📝</span><span>Atendimento</span></a>
+                <a href="relatorios.html"><span>📊</span><span>Relatórios</span></a>
+                <a href="admin.html" class="active"><span>⚙️</span><span>Administrador</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Administrador</h1>
+                    <p>Gerenciamento do sistema de inclusão escolar.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span id="usuarioAdministrador">Administrador</span>
+                    <button type="button" class="btn btn-secondary" id="sairAdministrador">
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <section class="cards-resumo">
+                <div class="card resumo-card">
+                    <div class="resumo-icone">👨‍🏫</div>
+                    <div>
+                        <span>Códigos ativos</span>
+                        <strong id="totalCodigosAtivos">0</strong>
+                    </div>
+                </div>
+
+                <div class="card resumo-card">
+                    <div class="resumo-icone">👨‍🎓</div>
+                    <div>
+                        <span>Alunos</span>
+                        <strong id="totalAlunosAdmin">0</strong>
+                    </div>
+                </div>
+
+                <div class="card resumo-card">
+                    <div class="resumo-icone">📝</div>
+                    <div>
+                        <span>Atendimentos</span>
+                        <strong id="totalAtendimentosAdmin">0</strong>
+                    </div>
+                </div>
+
+                <div class="card resumo-card">
+                    <div class="resumo-icone">📋</div>
+                    <div>
+                        <span>Registros de auditoria</span>
+                        <strong id="totalLogsAdmin">0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-header">
+                    <div>
+                        <h2>Códigos de acesso dos professores</h2>
+                        <p>Gere, consulte, revogue ou reative códigos utilizados pelos profissionais.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btnNovoCodigo">
+                        + Gerar código
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Professor</th>
+                                <th>Código</th>
+                                <th>Status</th>
+                                <th>Último acesso</th>
+                                <th>Criado em</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaCodigos">
+                            <tr>
+                                <td colspan="6" class="empty-state">Nenhum código cadastrado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-header">
+                    <div>
+                        <h2>Atividades sugeridas</h2>
+                        <p>Cadastre sugestões de atividades para os alunos acompanhados.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btnNovaAtividade">
+                        + Nova atividade
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aluno</th>
+                                <th>Atividade</th>
+                                <th>Objetivo</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaAtividadesAdmin">
+                            <tr>
+                                <td colspan="6" class="empty-state">Nenhuma atividade sugerida.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-header">
+                    <div>
+                        <h2>Avisos do sistema</h2>
+                        <p>Gerencie a mensagem exibida no painel inicial.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btnEditarAviso">
+                        Editar aviso
+                    </button>
+                </div>
+
+                <div id="visualizacaoAviso" class="aviso-admin">
+                    <strong id="tituloAvisoAdmin">Aviso</strong>
+                    <p id="textoAvisoAdmin">Nenhum aviso cadastrado.</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-header">
+                    <div>
+                        <h2>Auditoria e registros do sistema</h2>
+                        <p>Consulte os acessos e as alterações realizados no sistema.</p>
+                    </div>
+                    <div class="section-actions">
+                        <button type="button" class="btn btn-secondary" id="atualizarLogs">
+                            🔄 Atualizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="filtroLogTipo">Tipo</label>
+                        <select id="filtroLogTipo">
+                            <option value="">Todos</option>
+                            <option value="LOGIN">Login</option>
+                            <option value="LOGOUT">Logout</option>
+                            <option value="ACESSO">Acesso</option>
+                            <option value="CRIACAO">Criação</option>
+                            <option value="ALTERACAO">Alteração</option>
+                            <option value="EXCLUSAO">Exclusão</option>
+                            <option value="REVOGACAO">Revogação</option>
+                            <option value="CONSULTA">Consulta</option>
+                            <option value="ANEXO">Anexo</option>
+                            <option value="ERRO">Erro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filtroLogUsuario">Usuário / código</label>
+                        <input type="text" id="filtroLogUsuario" placeholder="Pesquisar...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filtroLogData">Data</label>
+                        <input type="date" id="filtroLogData">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Usuário</th>
+                                <th>Código</th>
+                                <th>Ação</th>
+                                <th>Registro</th>
+                                <th>Resultado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaLogs">
+                            <tr>
+                                <td colspan="6" class="empty-state">Nenhum registro encontrado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL DE ACESSO ADMINISTRATIVO -->
+    <div id="modalAcessoAdmin" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Acesso administrativo</h2>
+                    <p>Informe a chave administrativa.</p>
+                </div>
+                <button type="button" class="modal-close" id="fecharModalAcessoAdmin" aria-label="Fechar">×</button>
+            </div>
+
+            <form id="formAcessoAdmin">
+                <div class="form-group">
+                    <label for="chaveAdministrador">Chave administrativa</label>
+                    <input type="password" id="chaveAdministrador" name="chaveAdministrador" autocomplete="current-password" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelarAcessoAdmin">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: NOVO CÓDIGO -->
+    <div id="modalCodigo" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Gerar código de professor</h2>
+                    <p>Cadastre o profissional para gerar seu código.</p>
+                </div>
+                <button type="button" class="modal-close" id="fecharModalCodigo" aria-label="Fechar">×</button>
+            </div>
+
+            <form id="formCodigo">
+                <div class="form-group">
+                    <label for="nomeProfessor">Nome do professor</label>
+                    <input type="text" id="nomeProfessor" name="nomeProfessor" autocomplete="name" maxlength="150" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="funcaoProfessor">Função</label>
+                    <input type="text" id="funcaoProfessor" name="funcaoProfessor" placeholder="Ex.: Professor, AEE, Psicopedagogo..." maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="codigoGerado">Código gerado</label>
+                    <div class="input-com-action">
+                        <input type="text" id="codigoGerado" name="codigoGerado" maxlength="8" readonly>
+                        <button type="button" class="btn btn-secondary" id="gerarNovoCodigo">Gerar</button>
+                    </div>
+                    <small>O código terá no máximo 8 caracteres.</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelarCodigo">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Criar código</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ATIVIDADE -->
+    <div id="modalAtividade" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 id="tituloModalAtividade">Nova atividade</h2>
+                    <p>Cadastre uma atividade sugerida.</p>
+                </div>
+                <button type="button" class="modal-close" id="fecharModalAtividade" aria-label="Fechar">×</button>
+            </div>
+
+            <form id="formAtividade">
+                <input type="hidden" id="atividadeId" name="atividadeId">
+
+                <div class="form-group">
+                    <label for="alunoAtividade">Aluno</label>
+                    <select id="alunoAtividade" name="alunoAtividade" required>
+                        <option value="">Selecione o aluno</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tituloAtividade">Atividade</label>
+                    <input type="text" id="tituloAtividade" name="tituloAtividade" maxlength="200" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="objetivoAtividade">Objetivo</label>
+                    <textarea id="objetivoAtividade" name="objetivoAtividade" rows="3" maxlength="1000" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricaoAtividade">Descrição / orientação</label>
+                    <textarea id="descricaoAtividade" name="descricaoAtividade" rows="5" maxlength="3000"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="dataAtividade">Data sugerida</label>
+                    <input type="date" id="dataAtividade" name="dataAtividade">
+                </div>
+
+                <div class="form-group">
+                    <label for="statusAtividade">Status</label>
+                    <select id="statusAtividade" name="statusAtividade">
+                        <option value="PENDENTE">Pendente</option>
+                        <option value="EM_ANDAMENTO">Em andamento</option>
+                        <option value="CONCLUIDA">Concluída</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelarAtividade">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar atividade</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: AVISO -->
+    <div id="modalAviso" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Editar aviso</h2>
+                    <p>Esta mensagem será exibida no painel inicial.</p>
+                </div>
+                <button type="button" class="modal-close" id="fecharModalAviso" aria-label="Fechar">×</button>
+            </div>
+
+            <form id="formAviso">
+                <div class="form-group">
+                    <label for="tituloAviso">Título</label>
+                    <input type="text" id="tituloAviso" name="tituloAviso" maxlength="150" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="textoAviso">Mensagem</label>
+                    <textarea id="textoAviso" name="textoAviso" rows="5" maxlength="2000" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="statusAviso">Status</label>
+                    <select id="statusAviso" name="statusAviso">
+                        <option value="ATIVO">Ativo</option>
+                        <option value="INATIVO">Inativo</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelarAviso">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar aviso</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/storage.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/log.js"></script>
+    <script src="js/auditoria.js"></script>
+    <script src="js/acesso.js"></script>
+    <script src="js/adminstrador.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Turmas | Inclusão Escolar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         MENU LATERAL
+    ========================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📘</div>
+
+            <div>
+                <h2>Inclusão Escolar</h2>
+                <span>Gestão Inclusiva</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                🏠 Início
+            </a>
+
+            <a href="turmas.html" class="ativo">
+                📚 Turmas
+            </a>
+
+            <a href="alunos.html">
+                👨‍🎓 Alunos
+            </a>
+
+            <a href="atendimento.html">
+                📝 Atendimento
+            </a>
+
+            <a href="relatorios.html">
+                📊 Relatórios
+            </a>
+
+            <a href="admin.html">
+                🔐 Administrador
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =========================
+         CONTEÚDO PRINCIPAL
+    ========================== -->
+    <main class="conteudo">
+
+        <!-- Cabeçalho -->
+        <header class="topbar">
+
+            <div>
+                <h1>Turmas</h1>
+
+                <p>
+                    Gerencie as turmas cadastradas no sistema.
+                </p>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btnNovaTurma">
+                ➕ Nova Turma
+            </button>
+
+        </header>
+
+
+        <!-- =========================
+             PESQUISA
+        ========================== -->
+        <section class="card">
+
+            <div class="search">
+
+                <input type="search" id="pesquisa" placeholder="🔎 Pesquisar turma..." autocomplete="off">
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LISTA DE TURMAS
+        ========================== -->
+        <section class="card">
+
+            <div class="cabecalho-lista">
+
+                <div>
+                    <h2>📚 Turmas cadastradas</h2>
+
+                    <p>
+                        Visualize e gerencie as turmas da escola.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div id="listaTurmas" class="lista">
+
+                <!--
+                    As turmas serão inseridas
+                    automaticamente pelo turmas.js.
+                -->
+
+                <div class="vazio">
+                    Nenhuma turma cadastrada.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         MODAL — NOVA TURMA
+    ========================== -->
+    <div class="modal" id="modalTurma" aria-hidden="true">
+
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tituloModalTurma">
+
+            <div class="modal-header" style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    gap:15px;
+                    margin-bottom:20px;
+                ">
+
+                <div>
+
+                    <h2 id="tituloModalTurma">
+                        Nova Turma
+                    </h2>
+
+                    <p>
+                        Cadastre as informações da turma.
+                    </p>
+
+                </div>
+
+                <button type="button" class="btn" id="fecharModalTurma" aria-label="Fechar" title="Fechar">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <!-- Formulário -->
+            <form id="formTurma">
+
+                <div class="form-grid">
+
+                    <!-- Nome -->
+                    <div class="form-group">
+
+                        <label for="nomeTurma">
+                            Nome da turma
+                        </label>
+
+                        <input type="text" id="nomeTurma" name="nomeTurma" placeholder="Ex.: 5º Ano A" maxlength="100" autocomplete="off" required>
+
+                    </div>
+
+
+                    <!-- Sala -->
+                    <div class="form-group">
+
+                        <label for="salaTurma">
+                            Sala
+                        </label>
+
+                        <input type="text" id="salaTurma" name="salaTurma" placeholder="Ex.: Sala 03" maxlength="50" autocomplete="off">
+
+                    </div>
+
+
+                    <!-- Professor -->
+                    <div class="form-group">
+
+                        <label for="professorTurma">
+                            Professor(a)
+                        </label>
+
+                        <input type="text" id="professorTurma" name="professorTurma" placeholder="Nome do professor(a)" maxlength="150" autocomplete="off">
+
+                    </div>
+
+
+                    <!-- Turno -->
+                    <div class="form-group">
+
+                        <label for="turnoTurma">
+                            Turno
+                        </label>
+
+                        <select id="turnoTurma" name="turnoTurma" required>
+
+                            <option value="">
+                                Selecione o turno
+                            </option>
+
+                            <option value="Manhã">
+                                Manhã
+                            </option>
+
+                            <option value="Tarde">
+                                Tarde
+                            </option>
+
+                            <option value="Integral">
+                                Integral
+                            </option>
+
+                            <option value="Noite">
+                                Noite
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Botões -->
+                <div class="acoes-formulario" style="
+                        display:flex;
+                        justify-content:flex-end;
+                        gap:10px;
+                        margin-top:25px;
+                        flex-wrap:wrap;
+                    ">
+
+                    <button type="button" class="btn btn-secondary" id="cancelarTurma">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="salvarTurma">
+                        💾 Salvar Turma
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         SCRIPTS
+    ========================== -->
+
+    <script src="js/storage.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/acesso.js"></script>
+    <script src="js/log.js"></script>
+    <script src="js/turmas.js"></script>
+
+</body>
+
+</html>

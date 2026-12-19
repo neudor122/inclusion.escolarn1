@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0891b2">
+
+    <title>Atendimento | Inclusão Escolar</title>
+
+    <!-- Estilos do sistema -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Ajustes específicos desta página -->
+    <style>
+        .conteudo {
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            margin-left: var(--sidebar-width);
+            padding: 28px 32px 50px;
+        }
+        
+        .sidebar nav {
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .sidebar nav a {
+            min-height: 44px;
+            padding: 0 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background var(--transition), color var(--transition);
+        }
+        
+        .sidebar nav a:hover {
+            background: #f1f5f9;
+            color: var(--primary-dark);
+        }
+        
+        .sidebar nav a.active,
+        .sidebar nav a.ativo {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+        
+        .card-header {
+            margin-bottom: 22px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .card-header h2 {
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .card-header p {
+            margin-top: 4px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        
+        .required {
+            color: var(--danger);
+        }
+        
+        .form-row {
+            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+        
+        #formAtendimento>.form-group {
+            margin-bottom: 18px;
+        }
+        
+        .filtros-atendimento {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-end;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .filtros-atendimento .form-group {
+            min-width: 180px;
+            flex: 1;
+        }
+        
+        .filtros-atendimento>.btn {
+            flex-shrink: 0;
+        }
+        
+        .lista-atendimentos {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .loading-state {
+            padding: 28px 16px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        
+        .modal-actions {
+            margin-top: 22px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        @media (max-width: 900px) {
+            .conteudo {
+                padding: 24px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+            .conteudo {
+                width: 100%;
+                margin-left: 0;
+                padding: 18px 14px 32px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .filtros-atendimento {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .filtros-atendimento .form-group {
+                min-width: 0;
+                width: 100%;
+            }
+            .filtros-atendimento>.btn {
+                width: 100%;
+            }
+            .form-actions {
+                flex-wrap: wrap;
+            }
+            .form-actions .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">📘</span>
+
+                <div>
+                    <strong>Inclusão</strong>
+                    <span>Escolar</span>
+                </div>
+            </div>
+
+            <nav class="menu" aria-label="Menu principal">
+
+                <a href="index.html">
+                    <span>🏠</span>
+                    <span>Início</span>
+                </a>
+
+                <a href="turmas.html">
+                    <span>🏫</span>
+                    <span>Turmas</span>
+                </a>
+
+                <a href="alunos.html">
+                    <span>👨‍🎓</span>
+                    <span>Alunos</span>
+                </a>
+
+                <a href="atendimento.html" class="active" aria-current="page">
+                    <span>📝</span>
+                    <span>Atendimento</span>
+                </a>
+
+                <a href="relatorios.html">
+                    <span>📊</span>
+                    <span>Relatórios</span>
+                </a>
+
+                <a href="admin.html">
+                    <span>⚙️</span>
+                    <span>Administrador</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo">
+
+            <header class="topbar">
+                <div>
+                    <h1>Atendimento</h1>
+                    <p>Registre e acompanhe os atendimentos realizados com os alunos.</p>
+                </div>
+            </header>
+
+            <!-- NOVO ATENDIMENTO -->
+            <section class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Novo atendimento</h2>
+                        <p>Preencha os dados do acompanhamento.</p>
+                    </div>
+                </div>
+
+                <form id="formAtendimento" enctype="multipart/form-data" autocomplete="off">
+
+                    <div class="form-group">
+                        <label for="aluno">
+                            Aluno <span class="required">*</span>
+                        </label>
+
+                        <select id="aluno" name="aluno" required>
+                            <option value="">Selecione o aluno</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="data">
+                                Data <span class="required">*</span>
+                            </label>
+
+                            <input type="date" id="data" name="data" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profissional">
+                                Profissional <span class="required">*</span>
+                            </label>
+
+                            <input type="text" id="profissional" name="profissional" maxlength="150" placeholder="Nome do profissional" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="horaInicio">Horário inicial</label>
+                            <input type="time" id="horaInicio" name="horaInicio">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="horaFim">Horário final</label>
+                            <input type="time" id="horaFim" name="horaFim">
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricao">
+                            Descrição do atendimento
+                            <span class="required">*</span>
+                        </label>
+
+                        <textarea id="descricao" name="descricao" rows="7" maxlength="5000" placeholder="Descreva o atendimento realizado, as observações e os encaminhamentos..." required></textarea>
+
+                        <small>
+                            Descreva de forma objetiva as atividades realizadas
+                            e as observações relevantes.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="anexos">Documentos e anexos</label>
+
+                        <input type="file" id="anexos" name="anexos" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt">
+
+                        <small>
+                            Você pode anexar fotos, documentos e arquivos
+                            relacionados ao atendimento.
+                        </small>
+                    </div>
+
+                    <div id="listaAnexos" class="lista-anexos" aria-live="polite"></div>
+
+                    <div class="form-actions">
+
+                        <button type="reset" class="btn btn-secondary" id="cancelarAtendimento">
+                            Limpar
+                        </button>
+
+                        <button type="submit" class="btn btn-primary" id="salvarAtendimento">
+                            Salvar atendimento
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- HISTÓRICO -->
+            <section class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Histórico de atendimentos</h2>
+                        <p>Consulte os atendimentos registrados.</p>
+                    </div>
+                </div>
+
+                <!-- FILTROS -->
+                <div class="filtros-atendimento">
+
+                    <div class="form-group">
+                        <label for="filtroAluno">Filtrar por aluno</label>
+
+                        <select id="filtroAluno">
+                            <option value="">Todos os alunos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filtroData">Data</label>
+                        <input type="date" id="filtroData">
+                    </div>
+
+                    <button type="button" class="btn btn-secondary" id="limparFiltros">
+                        Limpar filtros
+                    </button>
+
+                </div>
+
+                <div id="listaAtendimentos" class="lista-atendimentos" aria-live="polite">
+                    <div class="loading-state">
+                        Carregando atendimentos...
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL DE ACESSO -->
+    <div id="modalAcesso" class="modal" aria-hidden="true">
+
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tituloModalAcesso">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="tituloModalAcesso">Acesso necessário</h2>
+                    <p>Informe seu código de acesso para continuar.</p>
+                </div>
+
+                <button type="button" class="modal-close" onclick="UI.fecharModal('modalAcesso')" aria-label="Fechar">
+                    ×
+                </button>
+
+            </div>
+
+            <form id="formAcesso">
+
+                <div class="form-group">
+                    <label for="codigoAcesso">Código de acesso</label>
+
+                    <input type="text" id="codigoAcesso" name="codigoAcesso" maxlength="8" autocomplete="off" required>
+
+                    <small>Código fornecido pelo administrador.</small>
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="btn btn-secondary" onclick="UI.fecharModal('modalAcesso')">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Entrar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/storage.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/log.js"></script>
+    <script src="js/auditoria.js"></script>
+    <script src="js/acesso.js"></script>
+    <script src="js/atendimento.js"></script>
+
+</body>
+
+</html>

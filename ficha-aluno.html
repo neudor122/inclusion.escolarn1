@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ficha do Aluno - Inclusão Escolar</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <!-- ======================================================
+         MENU LATERAL
+         ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">📘</span>
+
+            <div>
+                <strong>Inclusão</strong>
+                <span>Escolar</span>
+            </div>
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                <span>🏠</span>
+                <span>Início</span>
+            </a>
+
+            <a href="turmas.html">
+                <span>🏫</span>
+                <span>Turmas</span>
+            </a>
+
+            <a href="alunos.html">
+                <span>👨‍🎓</span>
+                <span>Alunos</span>
+            </a>
+
+            <a href="atendimento.html">
+                <span>📝</span>
+                <span>Atendimento</span>
+            </a>
+
+            <a href="relatorios.html">
+                <span>📊</span>
+                <span>Relatórios</span>
+            </a>
+
+            <a href="admin.html">
+                <span>⚙️</span>
+                <span>Administrador</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ======================================================
+         CONTEÚDO PRINCIPAL
+         ====================================================== -->
+
+    <main class="main-content">
+
+        <!-- ==================================================
+             TOPO
+             ================================================== -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Ficha do Aluno</h1>
+
+                <p>
+                    Dados e histórico de acompanhamento.
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- ==================================================
+             BOTÕES
+             ================================================== -->
+
+        <div class="page-actions">
+
+            <button type="button" class="btn btn-secondary" onclick="FichaAluno.voltar()">
+                ← Voltar
+            </button>
+
+            <button type="button" class="btn btn-primary" onclick="FichaAluno.editarAluno()">
+                ✏️ Editar aluno
+            </button>
+
+        </div>
+
+
+        <!-- ==================================================
+             CABEÇALHO DO ALUNO
+             ================================================== -->
+
+        <section class="card aluno-ficha-header">
+
+            <div class="aluno-foto-container">
+
+                <img id="fotoAluno" class="aluno-foto-grande" alt="Foto do aluno">
+
+            </div>
+
+
+            <div class="aluno-ficha-identificacao">
+
+                <h2 id="nomeAluno">
+                    Carregando...
+                </h2>
+
+                <p>
+                    <strong>Turma:</strong>
+                    <span id="turmaAluno">
+                        —
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Necessidade específica:</strong>
+                    <span id="necessidadeAluno">
+                        —
+                    </span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             DADOS PESSOAIS
+             ================================================== -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Dados pessoais</h2>
+
+                    <p>
+                        Informações básicas do aluno.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Data de nascimento
+                    </span>
+
+                    <strong id="dataNascimento">
+                        Não informado
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Idade
+                    </span>
+
+                    <strong id="idadeAluno">
+                        Não informado
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        CPF
+                    </span>
+
+                    <strong id="cpfAluno">
+                        Não informado
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Responsável
+                    </span>
+
+                    <strong id="responsavelAluno">
+                        Não informado
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             NECESSIDADE ESPECÍFICA
+             ================================================== -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Necessidade específica</h2>
+
+                    <p>
+                        Informações relacionadas à inclusão e ao acompanhamento educacional.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="necessidade-destaque">
+
+                <span class="info-label">
+                    Necessidade informada
+                </span>
+
+                <strong id="necessidadeAluno">
+                    Não informado
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             ENDEREÇO
+             ================================================== -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Residência e endereço</h2>
+
+                    <p>
+                        Local onde o aluno reside.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Onde reside
+                    </span>
+
+                    <strong id="residenciaAluno">
+                        Não informado
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        CEP
+                    </span>
+
+                    <strong id="cepAluno">
+                        Não informado
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item info-item-full">
+
+                    <span class="info-label">
+                        Endereço
+                    </span>
+
+                    <strong id="enderecoAluno">
+                        Não informado
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             OBSERVAÇÕES
+             ================================================== -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Observações</h2>
+
+                    <p>
+                        Informações complementares sobre o aluno.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="observacao-box">
+
+                <p id="observacaoAluno">
+                    Nenhuma observação registrada.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             HISTÓRICO DE ATENDIMENTOS
+             ================================================== -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Histórico de atendimentos</h2>
+
+                    <p>
+                        Registros de acompanhamento realizados com o aluno.
+                    </p>
+                </div>
+
+
+                <a href="atendimento.html" class="btn btn-primary">
+                    + Novo atendimento
+                </a>
+
+            </div>
+
+
+            <div id="historicoAtendimentos" class="historico-atendimentos">
+
+                <div class="loading-state">
+                    Carregando histórico...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         MODAL DE ACESSO
+         ====================================================== -->
+
+    <div id="modalAcesso" class="modal" aria-hidden="true">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2>Acesso necessário</h2>
+
+                    <p>
+                        Informe seu código de acesso.
+                    </p>
+                </div>
+
+                <button type="button" class="modal-close" onclick="UI.fecharModal('modalAcesso')" aria-label="Fechar">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="formAcesso">
+
+                <div class="form-group">
+
+                    <label for="codigoAcesso">
+                        Código de acesso
+                    </label>
+
+                    <input type="text" id="codigoAcesso" name="codigoAcesso" maxlength="8" autocomplete="off" required>
+
+                    <small>
+                        Informe o código fornecido pelo
+                        administrador.
+                    </small>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button type="button" class="btn btn-secondary" onclick="UI.fecharModal('modalAcesso')">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Entrar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================================
+         SCRIPTS
+         ====================================================== -->
+
+    <script src="js/storage.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/api-sync.js"></script>
+
+    <script src="js/utils.js"></script>
+
+    <script src="js/ui.js"></script>
+
+    <script src="js/log.js"></script>
+
+    <script src="js/auditoria.js"></script>
+
+    <script src="js/acesso.js"></script>
+
+    <script src="js/ficha-aluno.js"></script>
+
+</body>
+
+</html>

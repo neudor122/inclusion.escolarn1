@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Aluno | Inclusão Escolar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         MENU LATERAL
+    ========================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📘</div>
+
+            <div>
+                <h2>Inclusão Escolar</h2>
+                <span>Gestão Inclusiva</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                🏠 Início
+            </a>
+
+            <a href="turmas.html">
+                📚 Turmas
+            </a>
+
+            <a href="alunos.html" class="ativo">
+                👨‍🎓 Alunos
+            </a>
+
+            <a href="atendimento.html">
+                📝 Atendimento
+            </a>
+
+            <a href="relatorios.html">
+                📊 Relatórios
+            </a>
+
+            <a href="admin.html">
+                🔐 Administrador
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =========================
+         CONTEÚDO PRINCIPAL
+    ========================== -->
+    <main class="conteudo">
+
+        <!-- Cabeçalho -->
+        <header class="topbar">
+
+            <div>
+
+                <h1 id="tituloFormulario">
+                    Cadastro de Aluno
+                </h1>
+
+                <p id="descricaoFormulario">
+                    Adicione um novo aluno ao sistema.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             FORMULÁRIO
+        ========================== -->
+        <section class="card">
+
+            <form id="formAluno" enctype="multipart/form-data">
+
+                <!-- =========================
+                     FOTO
+                ========================== -->
+                <div class="form-section">
+
+                    <h2>📷 Foto do aluno</h2>
+
+                    <p>
+                        Adicione uma foto para facilitar a identificação do aluno.
+                    </p>
+
+                    <div style="
+                            display:flex;
+                            align-items:center;
+                            gap:20px;
+                            flex-wrap:wrap;
+                            margin-top:20px;
+                        ">
+
+                        <div>
+
+                            <img id="previewFoto" src="assets/avatar.png" alt="Foto do aluno" style="
+                                    width:120px;
+                                    height:120px;
+                                    object-fit:cover;
+                                    border-radius:12px;
+                                    border:2px solid #ddd;
+                                ">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="fotoAluno">
+                                Selecionar foto
+                            </label>
+
+                            <input type="file" id="fotoAluno" name="fotoAluno" accept="image/jpeg,image/png,image/webp">
+
+                            <small>
+                                Formatos aceitos: JPG, PNG ou WEBP.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     DADOS PESSOAIS
+                ========================== -->
+                <div class="form-section">
+
+                    <h2>👤 Dados pessoais</h2>
+
+                    <div class="form-grid">
+
+                        <!-- Nome -->
+                        <div class="form-group form-group-full">
+
+                            <label for="nome">
+                                Nome completo *
+                            </label>
+
+                            <input type="text" id="nome" name="nome" placeholder="Nome completo do aluno" maxlength="150" autocomplete="name" required>
+
+                        </div>
+
+
+                        <!-- Data de nascimento -->
+                        <div class="form-group">
+
+                            <label for="dataNascimento">
+                                Data de nascimento *
+                            </label>
+
+                            <input type="date" id="dataNascimento" name="dataNascimento" required>
+
+                        </div>
+
+
+                        <!-- CPF -->
+                        <div class="form-group">
+
+                            <label for="cpf">
+                                CPF
+                            </label>
+
+                            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" autocomplete="off">
+
+                        </div>
+
+
+                        <!-- Responsável -->
+                        <div class="form-group">
+
+                            <label for="responsavel">
+                                Responsável
+                            </label>
+
+                            <input type="text" id="responsavel" name="responsavel" placeholder="Nome do responsável" maxlength="150" autocomplete="name">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     ENDEREÇO
+                ========================== -->
+                <div class="form-section">
+
+                    <h2>📍 Endereço e residência</h2>
+
+                    <div class="form-grid">
+
+                        <!-- Onde reside -->
+                        <div class="form-group">
+
+                            <label for="residencia">
+                                Onde o aluno reside
+                            </label>
+
+                            <input type="text" id="residencia" name="residencia" placeholder="Ex.: Zona urbana, Zona rural, comunidade..." maxlength="150">
+
+                        </div>
+
+
+                        <!-- CEP -->
+                        <div class="form-group">
+
+                            <label for="cep">
+                                CEP
+                            </label>
+
+                            <input type="text" id="cep" name="cep" placeholder="00000-000" maxlength="9" inputmode="numeric" autocomplete="postal-code">
+
+                        </div>
+
+
+                        <!-- Endereço -->
+                        <div class="form-group form-group-full">
+
+                            <label for="endereco">
+                                Endereço
+                            </label>
+
+                            <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro, complemento..." maxlength="250" autocomplete="street-address">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     DADOS ESCOLARES
+                ========================== -->
+                <div class="form-section">
+
+                    <h2>🏫 Dados escolares</h2>
+
+                    <div class="form-grid">
+
+                        <!-- Turma -->
+                        <div class="form-group">
+
+                            <label for="turma">
+                                Turma *
+                            </label>
+
+                            <select id="turma" name="turma" required>
+
+                                <option value="">
+                                    Carregando turmas...
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     NECESSIDADE ESPECÍFICA
+                ========================== -->
+                <div class="form-section">
+
+                    <h2>♿ Necessidade específica</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="necessidade">
+                                Necessidade específica
+                            </label>
+
+                            <select id="necessidade" name="necessidade">
+
+                                <option value="">
+                                    Selecione uma opção
+                                </option>
+
+                                <option value="TEA">
+                                    TEA
+                                </option>
+
+                                <option value="TDAH">
+                                    TDAH
+                                </option>
+
+                                <option value="Deficiência Intelectual">
+                                    Deficiência Intelectual
+                                </option>
+
+                                <option value="Deficiência Física">
+                                    Deficiência Física
+                                </option>
+
+                                <option value="Deficiência Visual">
+                                    Deficiência Visual
+                                </option>
+
+                                <option value="Deficiência Auditiva">
+                                    Deficiência Auditiva
+                                </option>
+
+                                <option value="Altas Habilidades/Superdotação">
+                                    Altas Habilidades/Superdotação
+                                </option>
+
+                                <option value="Outro">
+                                    Outro
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Campo exibido quando selecionar Outro -->
+                        <div class="form-group" id="campoNecessidadeOutra" style="display:none;">
+
+                            <label for="necessidadeOutra">
+                                Informe a necessidade específica
+                            </label>
+
+                            <input type="text" id="necessidadeOutra" name="necessidadeOutra" placeholder="Digite a necessidade específica" maxlength="200">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     OBSERVAÇÕES
+                ========================== -->
+                <div class="form-section">
+
+                    <h2>📝 Observações</h2>
+
+                    <div class="form-group">
+
+                        <label for="observacao">
+                            Observações sobre o aluno
+                        </label>
+
+                        <textarea id="observacao" name="observacao" rows="5" maxlength="2000" placeholder="Registre informações importantes sobre o aluno..."></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     BOTÕES
+                ========================== -->
+                <div class="acoes-formulario" style="
+                        display:flex;
+                        justify-content:flex-end;
+                        gap:12px;
+                        margin-top:30px;
+                        flex-wrap:wrap;
+                    ">
+
+                    <a href="alunos.html" class="btn btn-secondary">
+                        ← Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-primary" id="botaoSalvar">
+                        💾 Salvar aluno
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         SCRIPTS
+    ========================== -->
+
+    <script src="js/storage.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/acesso.js"></script>
+    <script src="js/log.js"></script>
+    <script src="js/aluno.js"></script>
+
+</body>
+
+</html>

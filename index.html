@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Início | Inclusão Escolar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         MENU LATERAL
+    ========================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📘</div>
+
+            <div>
+                <h2>Inclusão Escolar</h2>
+                <span>Gestão Inclusiva</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <a href="index.html" class="ativo">
+                🏠 Início
+            </a>
+
+            <a href="turmas.html">
+                📚 Turmas
+            </a>
+
+            <a href="alunos.html">
+                👨‍🎓 Alunos
+            </a>
+
+            <a href="atendimento.html">
+                📝 Atendimento
+            </a>
+
+            <a href="relatorios.html">
+                📊 Relatórios
+            </a>
+
+            <a href="admin.html">
+                🔐 Administrador
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =========================
+         CONTEÚDO PRINCIPAL
+    ========================== -->
+    <main class="conteudo">
+
+        <!-- Cabeçalho -->
+        <header class="topbar">
+
+            <div>
+                <h1>Inclusão Escolar</h1>
+
+                <p>
+                    Sistema de acompanhamento inclusivo.
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             RESUMO DO SISTEMA
+        ========================== -->
+        <section class="cards">
+
+            <div class="info-card">
+
+                <div class="icone">
+                    📚
+                </div>
+
+                <div>
+                    <h3 id="totalTurmas">0</h3>
+                    <p>Turmas cadastradas</p>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icone">
+                    👨‍🎓
+                </div>
+
+                <div>
+                    <h3 id="totalAlunos">0</h3>
+                    <p>Alunos cadastrados</p>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icone">
+                    📝
+                </div>
+
+                <div>
+                    <h3 id="totalAtendimentos">0</h3>
+                    <p>Atendimentos registrados</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             AVISOS
+        ========================== -->
+        <section class="card">
+
+            <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    gap:15px;
+                    flex-wrap:wrap;
+                ">
+
+                <div>
+                    <h2>📌 Avisos</h2>
+
+                    <p>
+                        Comunicados importantes do sistema.
+                    </p>
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="editarAviso()" title="Editar aviso">
+                    ✏️ Editar
+                </button>
+
+            </div>
+
+
+            <div id="quadroAvisos" class="aviso-box" style="margin-top:20px;">
+                Nenhum aviso cadastrado.
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ANIVERSARIANTES
+        ========================== -->
+        <section class="card">
+
+            <h2>🎂 Aniversariantes do mês</h2>
+
+            <p>
+                Alunos que fazem aniversário neste mês.
+            </p>
+
+            <div id="aniversariantes" class="aniversariantes-container" style="margin-top:20px;">
+
+                <p class="vazio">
+                    Nenhum aniversariante neste mês.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ACESSO RÁPIDO
+        ========================== -->
+        <section class="card">
+
+            <h2>⚡ Acesso rápido</h2>
+
+            <p>
+                Acesse rapidamente as principais áreas do sistema.
+            </p>
+
+            <div class="acoes-sistema" style="
+                    display:flex;
+                    flex-wrap:wrap;
+                    gap:12px;
+                    margin-top:20px;
+                ">
+
+                <a href="turmas.html" class="btn btn-primary">
+                    📚 Gerenciar turmas
+                </a>
+
+                <a href="alunos.html" class="btn btn-secondary">
+                    👨‍🎓 Gerenciar alunos
+                </a>
+
+                <a href="atendimento.html" class="btn btn-secondary">
+                    📝 Registrar atendimento
+                </a>
+
+                <a href="relatorios.html" class="btn btn-secondary">
+                    📊 Ver relatórios
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         SCRIPTS
+         
+         A ordem é importante:
+         1. Storage
+         2. Utils
+         3. UI
+         4. Acesso
+         5. Avisos
+         6. Aniversariantes
+         7. Aplicação
+    ========================== -->
+
+    <script src="js/storage.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/acesso.js"></script>
+    <script src="js/avisos.js"></script>
+    <script src="js/aniversariantes.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

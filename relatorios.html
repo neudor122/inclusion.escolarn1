@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios | Inclusão Escolar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .conteudo {
+            flex: 1;
+            min-width: 0;
+            padding: 24px;
+        }
+        
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .topbar h1 {
+            margin: 0;
+        }
+        
+        .topbar p {
+            color: #64748b;
+            margin: 6px 0 0;
+        }
+        
+        .filtros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        
+        .campo label {
+            font-weight: 600;
+            color: #334155;
+        }
+        
+        .campo input,
+        .campo select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            font: inherit;
+        }
+        
+        .botoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 16px;
+            background: #0891b2;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #0e7490;
+        }
+        
+        .btn-secundario {
+            background: #e2e8f0;
+            color: #334155;
+        }
+        
+        .btn-secundario:hover {
+            background: #cbd5e1;
+        }
+        
+        .resumo-relatorios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        
+        .indicador {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+        }
+        
+        .indicador span {
+            display: block;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .indicador strong {
+            display: block;
+            color: #0891b2;
+            font-size: 28px;
+        }
+        
+        .resultado {
+            overflow-x: auto;
+        }
+        
+        .mensagem-vazia {
+            padding: 35px 20px;
+            text-align: center;
+            color: #64748b;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+        }
+        
+        .tabela-relatorio {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .tabela-relatorio th,
+        .tabela-relatorio td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .tabela-relatorio th {
+            background: #f1f5f9;
+            color: #334155;
+        }
+        
+        @media (max-width: 768px) {
+            .conteudo {
+                padding: 16px;
+            }
+            .botoes {
+                flex-direction: column;
+            }
+            .botoes .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Inclusão Escolar</h2>
+                <p>Gestão Inclusiva</p>
+            </div>
+
+            <nav class="menu">
+                <a href="index.html">🏠 Início</a>
+                <a href="turmas.html">🏫 Turmas</a>
+                <a href="alunos.html">👨‍🎓 Alunos</a>
+                <a href="atendimento.html">📝 Atendimentos</a>
+                <a href="relatorios.html" class="active">📊 Relatórios</a>
+                <a href="admin.html">⚙️ Administração</a>
+            </nav>
+        </aside>
+
+        <main class="conteudo">
+            <header class="topbar">
+                <div>
+                    <h1>Relatórios</h1>
+                    <p>Consulte os dados e os registros do sistema.</p>
+                </div>
+            </header>
+
+            <section class="resumo-relatorios">
+                <div class="indicador">
+                    <span>Total de alunos</span>
+                    <strong id="totalAlunos">—</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Total de turmas</span>
+                    <strong id="totalTurmas">—</strong>
+                </div>
+
+                <div class="indicador">
+                    <span>Total de atendimentos</span>
+                    <strong id="totalAtendimentos">—</strong>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2>Filtros do relatório</h2>
+                </div>
+
+                <form id="formRelatorio">
+                    <div class="filtros">
+                        <div class="campo">
+                            <label for="tipoRelatorio">Tipo de relatório</label>
+                            <select id="tipoRelatorio" name="tipoRelatorio">
+                                <option value="alunos">Alunos</option>
+                                <option value="turmas">Turmas</option>
+                                <option value="atendimentos">Atendimentos</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="dataInicio">Data inicial</label>
+                            <input type="date" id="dataInicio" name="dataInicio">
+                        </div>
+
+                        <div class="campo">
+                            <label for="dataFim">Data final</label>
+                            <input type="date" id="dataFim" name="dataFim">
+                        </div>
+                    </div>
+
+                    <div class="botoes">
+                        <button type="submit" class="btn">Gerar relatório</button>
+                        <button type="reset" class="btn btn-secundario">Limpar filtros</button>
+                        <button type="button" id="imprimirRelatorio" class="btn btn-secundario">
+                            Imprimir relatório
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h2>Resultado</h2>
+                </div>
+
+                <div id="resultadoRelatorio" class="resultado" aria-live="polite">
+                    <div class="mensagem-vazia">
+                        <h3>Nenhum relatório gerado</h3>
+                        <p>Selecione o tipo de relatório e clique em “Gerar relatório”.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/api-sync.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/log.js"></script>
+    <script src="js/auditoria.js"></script>
+    <script src="js/acesso.js"></script>
+    <script src="js/relatorios.js"></script>
+</body>
+
+</html>

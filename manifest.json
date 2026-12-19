@@ -1,0 +1,30 @@
+{
+    "name": "Inclusão Escolar",
+    "short_name": "Inclusão Escolar",
+    "description": "Sistema de acompanhamento e gestão da inclusão escolar.",
+    "lang": "pt-BR",
+    "dir": "ltr",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "theme_color": "#0891b2",
+    "background_color": "#f8fafc",
+    "categories": [
+        "education",
+        "productivity"
+    ],
+    "icons": [{
+            "src": "icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
